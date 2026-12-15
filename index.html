@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini Workbook (NotebookLM) — Platform Nota Lengkap & Panduan Langkah Demi Langkah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ================= TOPBAR ================= -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <div class="brand-dots" aria-hidden="true">
+          <span class="dot-blue"></span>
+          <span class="dot-red"></span>
+          <span class="dot-yellow"></span>
+          <span class="dot-green"></span>
+        </div>
+        <div class="brand-text">
+          Gemini Workbook
+          <span class="brand-sub">NotebookLM • Platform Nota Lengkap</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="#pengenalan" class="nav-link">Pengenalan</a>
+        <a href="#sources" class="nav-link">Sources</a>
+        <a href="#chat" class="nav-link">Chat &amp; Prompt</a>
+        <a href="#studio" class="nav-link">Studio Tools</a>
+        <a href="#workflow" class="nav-link">Aliran Kerja</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="searchInput" class="search-input" placeholder="Cari nota, tools, langkah..." aria-label="Cari nota" />
+        </div>
+        <div class="progress-pill" title="Kemajuan pembelajaran anda">
+          <span id="progressText">0%</span>
+          <div class="progress-bar-mini"><span id="progressFill"></span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO MOODBOARD ================= -->
+    <section class="hero" id="pengenalan">
+      <div class="container">
+        <div class="bento-hero">
+          <div class="hero-main-card">
+            <div class="hero-corner-blue" aria-hidden="true"></div>
+            <div class="hero-corner-yellow" aria-hidden="true"></div>
+
+            <span class="micro-label">PANDUAN LENGKAP &amp; RUJUKAN RASMI</span>
+            <h1 class="hero-wordmark">
+              <span class="g-b">G</span><span class="g-r">e</span><span class="g-y">m</span><span class="g-b">i</span><span class="g-g">n</span><span class="g-r">i</span>
+              Workbook
+            </h1>
+            <div class="google-bar" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <p class="hero-lead">
+              Platform nota terperinci untuk menguasai <strong>Google NotebookLM (Gemini Workbook)</strong> — daripada cara memuat naik semua jenis <strong>Sources</strong> hingga menghasilkan <strong>Audio Overview (Voice), Video Overview, Slide Decks, Mind Map, Laporan &amp; Kuiz</strong> secara langkah demi langkah.
+            </p>
+
+            <div class="hero-keywords">
+              <span class="kw-pill kw-blue">Source-Grounded AI</span>
+              <span class="kw-pill kw-red">Sitasi Tepat [1]</span>
+              <span class="kw-pill kw-yellow">Multi-Format Studio</span>
+              <span class="kw-pill kw-green">Langkah Demi Langkah</span>
+            </div>
+
+            <div class="hero-cta-row">
+              <a href="#sources" class="btn btn-primary">Mula Belajar Sources &rarr;</a>
+              <a href="#studio" class="btn btn-outline">Terokai Semua Studio Tools</a>
+              <button type="button" class="btn btn-outline" onclick="window.print()">Cetak / Simpan PDF</button>
+            </div>
+          </div>
+
+          <div class="hero-side-stack">
+            <div class="mood-stat-card">
+              <div class="stat-item">
+                <strong>50–300+</strong>
+                <span>Sumber per notebook (Percuma / Plus)</span>
+              </div>
+              <div class="stat-item">
+                <strong>500K</strong>
+                <span>Patah perkataan maksimum setiap sumber</span>
+              </div>
+              <div class="stat-item">
+                <strong>200 MB</strong>
+                <span>Saiz fail maksimum bagi setiap muat naik</span>
+              </div>
+            </div>
+
+            <div class="arch-card">
+              <span class="micro-label">SENI BINA 3 PANEL UTAMA</span>
+              <h3 style="margin-bottom:4px; font-size:1.1rem;">Bagaimana Gemini Workbook Berfungsi?</h3>
+              <p style="font-size:0.86rem; color:var(--gray); margin:0;">
+                Tidak seperti chatbot biasa yang meneka jawapan daripada internet, NotebookLM hanya merujuk <strong>sumber yang anda pilih</strong>.
+              </p>
+              <div class="arch-panels">
+                <div class="arch-panel">
+                  <h4><span class="dot-blue" style="width:10px;height:10px;border-radius:50%;display:inline-block;"></span> 1. Sources</h4>
+                  <p>Panel kiri: Muat naik PDF, Docs, YouTube, Audio, Web &amp; Imej. Tandakan kotak untuk aktifkan rujukan.</p>
+                </div>
+                <div class="arch-panel">
+                  <h4><span class="dot-yellow" style="width:10px;height:10px;border-radius:50%;display:inline-block;"></span> 2. Chat</h4>
+                  <p>Panel tengah: Tanya soalan, semak sitasi nombor <code>[1]</code>, dan simpan jawapan ke Nota.</p>
+                </div>
+                <div class="arch-panel">
+                  <h4><span class="dot-green" style="width:10px;height:10px;border-radius:50%;display:inline-block;"></span> 3. Studio</h4>
+                  <p>Panel kanan: Jana Audio, Video, Slide, Mind Map, Laporan, Flashcards &amp; Kuiz.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BAHAGIAN 1: SOURCES ================= -->
+    <section class="section" id="sources">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="micro-label">BAHAGIAN 01 • PENGURUSAN SUMBER</span>
+            <h2 class="section-title">Semua Jenis Sources &amp; Cara Muat Naik</h2>
+            <p class="section-desc">
+              Langkah pertama sebelum menjana apa-apa kandungan ialah membina pangkalan pengetahuan (*Knowledge Base*). Pilih kategori di bawah untuk melihat format yang disokong dan panduan langkah demi langkah.
+            </p>
+          </div>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="filter-pills" role="tablist" aria-label="Tapis jenis sumber">
+          <button class="filter-btn active" data-source-filter="all">Semua Sumber (6)</button>
+          <button class="filter-btn" data-source-filter="dokumen">Dokumen &amp; Teks</button>
+          <button class="filter-btn" data-source-filter="workspace">Google Workspace</button>
+          <button class="filter-btn" data-source-filter="media">Audio &amp; Video</button>
+          <button class="filter-btn" data-source-filter="web">Web, Buku &amp; Gemini</button>
+          <button class="filter-btn" data-source-filter="imej">Imej &amp; Visual</button>
+        </div>
+
+        <div class="cards-grid" id="sourcesGrid">
+          <!-- Card 1: Dokumen & Fail Teks -->
+          <article class="note-card searchable" data-category="dokumen">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <div class="circle-badge bg-blue" aria-hidden="true">📄</div>
+                <div>
+                  <h3>Dokumen &amp; Fail Teks</h3>
+                  <span class="format-tag">.pdf, .docx, .txt, .md, .epub, .csv, Teks Tampal</span>
+                </div>
+              </div>
+            </div>
+            <ol class="step-list">
+              <li class="step-item"><span class="step-num">1</span><span>Buka notebook anda di <strong>notebooklm.google.com</strong> dan klik butang <strong>+ Add sources</strong> di panel kiri.</span></li>
+              <li class="step-item"><span class="step-num">2</span><span>Pilih <strong>Upload sources</strong> (seret &amp; lepas fail atau klik <em>Choose file</em>). Untuk teks salinan, klik <strong>Copied text</strong> dan tampal teks anda.</span></li>
+              <li class="step-item"><span class="step-num">3</span><span>Tunggu ikon pemprosesan selesai. PDF bergambar/grafik diproses secara <em>multimodal</em> (AI boleh baca jadual &amp; carta di dalam PDF).</span></li>
+              <li class="step-item"><span class="step-num">4</span><span>Klik tajuk sumber untuk melihat <strong>Source Guide</strong> (ringkasan automatik &amp; topik utama).</span></li>
+            </ol>
+            <div class="tip-box">
+              <strong>Tip Pro:</strong> Had setiap fail ialah <strong>200 MB</strong> atau <strong>500,000 patah perkataan</strong>. Jika buku terlalu besar, pecahkan mengikut bab.
+            </div>
+          </article>
+
+          <!-- Card 2: Google Workspace -->
+          <article class="note-card searchable" data-category="workspace">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <div class="circle-badge bg-green" aria-hidden="true">📁</div>
+                <div>
+                  <h3>Google Drive &amp; Workspace</h3>
+                  <span class="format-tag">Google Docs, Google Slides (≤100 slaid), Google Sheets</span>
+                </div>
+              </div>
+            </div>
+            <ol class="step-list">
+              <li class="step-item"><span class="step-num">1</span><span>Klik <strong>+ Add sources</strong> dan pilih ikon <strong>Google Drive</strong> (pastikan anda log masuk akaun Google yang betul).</span></li>
+              <li class="step-item"><span class="step-num">2</span><span>Pilih fail <strong>Docs</strong>, <strong>Slides</strong>, atau <strong>Sheets</strong> daripada Drive anda dan klik <strong>Insert</strong>.</span></li>
+              <li class="step-item"><span class="step-num">3</span><span><strong>Penting — Segerakkan (Sync):</strong> Jika anda mengedit Google Doc/Slides asal di Drive kemudian hari, buka sumber itu di NotebookLM dan klik butang <strong>Click to sync with Google Drive</strong> untuk tarik versi terkini.</span></li>
+            </ol>
+            <div class="tip-box tip-green">
+              <strong>Nota Had:</strong> Google Slides menyokong sehingga <strong>100 slaid per fail</strong>. Google Sheets menyokong data berstruktur (sehingga ~100k token).
+            </div>
+          </article>
+
+          <!-- Card 3: Audio & Video YouTube -->
+          <article class="note-card searchable" data-category="media">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <div class="circle-badge bg-red" aria-hidden="true">🎬</div>
+                <div>
+                  <h3>Fail Audio &amp; Video YouTube</h3>
+                  <span class="format-tag">.mp3, .wav, .m4a, .aac, .ogg, .opus, YouTube URL</span>
+                </div>
+              </div>
+            </div>
+            <ol class="step-list">
+              <li class="step-item"><span class="step-num">1</span><span><strong>Untuk Audio:</strong> Klik <em>Upload sources</em> &rarr; muat naik rakaman mesyuarat, kuliah, atau nota suara (<code>.mp3</code>, <code>.wav</code>, <code>.m4a</code>). AI akan menukar pertuturan kepada transkrip secara automatik.</span></li>
+              <li class="step-item"><span class="step-num">2</span><span><strong>Untuk YouTube:</strong> Klik <strong>Link &rarr; YouTube</strong>, tampal pautan video YouTube awam, kemudian klik <strong>Insert</strong>.</span></li>
+              <li class="step-item"><span class="step-num">3</span><span>NotebookLM akan mengekstrak transkrip penuh video tersebut supaya anda boleh mencari fakta, meringkaskan poin, atau menjana nota daripadanya.</span></li>
+            </ol>
+            <div class="tip-box tip-red">
+              <strong>Syarat Penting:</strong> Video YouTube mestilah berstatus <strong>Public</strong> (bukan Private) dan mempunyai suara/kapsyen yang jelas.
+            </div>
+          </article>
+
+          <!-- Card 4: Laman Web, Buku & Gemini Chats -->
+          <article class="note-card searchable" data-category="web">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <div class="circle-badge bg-yellow" aria-hidden="true">🌐</div>
+                <div>
+                  <h3>URL Web, Play Books &amp; Gemini Chats</h3>
+                  <span class="format-tag">Website URL, Google Play Books, Sejarah Chat Gemini</span>
+                </div>
+              </div>
+            </div>
+            <ol class="step-list">
+              <li class="step-item"><span class="step-num">1</span><span><strong>URL Laman Web:</strong> Klik <strong>Link &rarr; Website</strong>, tampal URL artikel/blog/dokumentasi (boleh masukkan banyak URL sekaligus dipisahkan baris baharu).</span></li>
+              <li class="step-item"><span class="step-num">2</span><span><strong>Gemini Chats:</strong> Pilih opsyen import daripada sejarah perbualan Gemini anda untuk menyambung penyelidikan dalam notebook.</span></li>
+              <li class="step-item"><span class="step-num">3</span><span><strong>Google Play Books:</strong> Buku teks &amp; e-buku yang layak daripada pustaka Play Books boleh dipautkan terus sebagai rujukan.</span></li>
+            </ol>
+            <div class="tip-box tip-yellow">
+              <strong>Perhatian:</strong> Laman web di belakang <em>paywall</em> (perlu log masuk) tidak dapat dibaca. Gunakan kaedah <em>Print to PDF</em> dahulu jika perlu.
+            </div>
+          </article>
+
+          <!-- Card 5: Imej & Visual -->
+          <article class="note-card searchable" data-category="imej">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <div class="circle-badge bg-blue" aria-hidden="true">🖼️</div>
+                <div>
+                  <h3>Imej, Carta &amp; Tulisan Tangan</h3>
+                  <span class="format-tag">.jpg, .jpeg, .png, .webp, .heic, .gif, .bmp</span>
+                </div>
+              </div>
+            </div>
+            <ol class="step-list">
+              <li class="step-item"><span class="step-num">1</span><span>Ambil gambar nota tulisan tangan di papan putih, halaman buku, atau tangkapan skrin infografik.</span></li>
+              <li class="step-item"><span class="step-num">2</span><span>Klik <strong>+ Add sources &rarr; Upload</strong> dan pilih fail imej anda.</span></li>
+              <li class="step-item"><span class="step-num">3</span><span>Tanya AI dalam panel Chat untuk mengekstrak teks (OCR), menerangkan rajah, atau menukar jadual dalam gambar kepada format teks tersusun.</span></li>
+            </ol>
+            <div class="tip-box">
+              <strong>Tip Kualiti:</strong> Pastikan pencahayaan terang dan teks dalam gambar tidak kabur untuk ketepatan bacaan 100%.
+            </div>
+          </article>
+
+          <!-- Card 6: Discover Sources & Pengurusan -->
+          <article class="note-card searchable" data-category="web">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <div class="circle-badge bg-charcoal" aria-hidden="true">🔍</div>
+                <div>
+                  <h3>Discover Sources &amp; Kawalan Checkbox</h3>
+                  <span class="format-tag">Carian Web AI, Pilih/Nyahpilih Sumber, Susun</span>
+                </div>
+              </div>
+            </div>
+            <ol class="step-list">
+              <li class="step-item"><span class="step-num">1</span><span><strong>Tiada Fail? Guna Discover:</strong> Klik butang <strong>Discover sources</strong> di panel kiri, taip topik kajian anda (cth: <em>"Kesan AI dalam pendidikan Malaysia 2025"</em>), dan AI akan mencari artikel web berkualiti untuk anda import terus.</span></li>
+              <li class="step-item"><span class="step-num">2</span><span><strong>Kawalan Fokus (Checkbox):</strong> Setiap sumber ada kotak tanda (<code>☑</code>). Jika anda ada 30 sumber tetapi hanya mahu buat Slide daripada Bab 1 &amp; 2, <strong>nyahpilih</strong> sumber lain sebelum menjana di Studio!</span></li>
+              <li class="step-item"><span class="step-num">3</span><span>Klik menu tiga titik (<code>⋮</code>) pada sumber untuk menamakan semula (<em>Rename</em>) atau memadam (<em>Remove</em>).</span></li>
+            </ol>
+            <div class="tip-box tip-green">
+              <strong>Kelebihan:</strong> Kawalan checkbox membolehkan satu notebook digunakan untuk banyak projek/bab berasingan tanpa gangguan maklumat.
+            </div>
+          </article>
+        </div>
+
+        <!-- Ringkasan Had Kapasiti -->
+        <div style="margin-top: 32px;">
+          <span class="micro-label">JADUAL RUJUKAN PANTAS</span>
+          <h3 style="margin-bottom: 14px;">Had Kapasiti &amp; Spesifikasi Sumber</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Parameter</th>
+                  <th>Pelan Percuma (Standard)</th>
+                  <th>Pelan Berbayar (NotebookLM Plus / Pro)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Bilangan Sumber per Notebook</strong></td>
+                  <td>Sehingga 50 sumber</td>
+                  <td>Sehingga 300+ sumber</td>
+                </tr>
+                <tr>
+                  <td><strong>Bilangan Notebook</strong></td>
+                  <td>Sehingga 100 notebook</td>
+                  <td>Sehingga 500 notebook</td>
+                </tr>
+                <tr>
+                  <td><strong>Had Perkataan per Sumber</strong></td>
+                  <td>500,000 patah perkataan</td>
+                  <td>500,000 patah perkataan</td>
+                </tr>
+                <tr>
+                  <td><strong>Had Saiz Fail Muat Naik</strong></td>
+                  <td>200 MB setiap fail</td>
+                  <td>200 MB setiap fail</td>
+                </tr>
+                <tr>
+                  <td><strong>Penjanaan Audio / Studio Harian</strong></td>
+                  <td>Had harian standard</td>
+                  <td>Had 5x lebih tinggi &amp; kawalan kongsi lanjutan</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BAHAGIAN 2: CHAT & PROMPT ================= -->
+    <section class="section" id="chat">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="micro-label">BAHAGIAN 02 • PANEL CHAT &amp; SITASI</span>
+            <h2 class="section-title">Cara Berinteraksi, Semak Sitasi &amp; Konfigurasi Chat</h2>
+            <p class="section-desc">
+              Panel tengah ialah ruang soal jawab pintar. Setiap jawapan disertakan nombor sitasi yang boleh diklik untuk mengesahkan fakta asal dalam sumber anda.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-grid" style="margin-bottom: 28px;">
+          <div class="note-card searchable">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <div class="circle-badge bg-blue">💬</div>
+                <div>
+                  <h3>Langkah Bertanya &amp; Semak Sitasi</h3>
+                  <span class="format-tag">Zero-Hallucination Verification</span>
+                </div>
+              </div>
+            </div>
+            <ol class="step-list">
+              <li class="step-item"><span class="step-num">1</span><span>Pastikan hanya sumber yang relevan ditanda (<code>☑</code>) di panel kiri.</span></li>
+              <li class="step-item"><span class="step-num">2</span><span>Taip soalan spesifik dalam kotak chat (atau klik cadangan soalan automatik di atas kotak taip).</span></li>
+              <li class="step-item"><span class="step-num">3</span><span>Apabila jawapan keluar, perhatikan butang nombor kecil seperti <code>[1]</code>, <code>[2]</code>. <strong>Hover atau klik nombor tersebut</strong> untuk melihat petikan ayat asal terus dari dokumen sumber.</span></li>
+              <li class="step-item"><span class="step-num">4</span><span>Klik <strong>Save to note</strong> di bahagian bawah jawapan untuk menyimpan poin penting ke panel Studio sebelum chat dipadam atau disegarkan.</span></li>
+            </ol>
+          </div>
+
+          <div class="note-card searchable">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <div class="circle-badge bg-yellow">⚙️</div>
+                <div>
+                  <h3>Configure Chat (Persona &amp; Gaya)</h3>
+                  <span class="format-tag">Tetapan Peranan AI &amp; Panjang Jawapan</span>
+                </div>
+              </div>
+            </div>
+            <ol class="step-list">
+              <li class="step-item"><span class="step-num">1</span><span>Klik ikon <strong>Configure Chat</strong> (ikon pelaras / tetapan) di penjuru atas panel Chat.</span></li>
+              <li class="step-item"><span class="step-num">2</span><span>Pilih gaya perbualan: <strong>Default</strong> (seimbang), <strong>Learning Guide</strong> (mengajar secara berperingkat dengan soalan latihan), atau <strong>Custom</strong> (tulis arahan khas, cth: <em>"Jawab dalam Bahasa Melayu formal sebagai penasihat undang-undang"</em>).</span></li>
+              <li class="step-item"><span class="step-num">3</span><span>Pilih panjang jawapan: <strong>Default</strong>, <strong>Longer</strong> (terperinci), atau <strong>Shorter</strong> (padat). Klik <strong>Save</strong>.</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Prompt Templates -->
+        <span class="micro-label">TEMPLAT PROMPT SIAP SALIN</span>
+        <div class="cards-grid">
+          <div class="prompt-card searchable">
+            <div class="prompt-card-header">
+              <span class="prompt-label">1. Banding &amp; Bezakan Sumber</span>
+              <button type="button" class="copy-btn" data-copy="Bandingkan hujah utama antara semua sumber yang dipilih. Susun dalam bentuk jadual yang menunjukkan Persamaan, Perbezaan, dan Jurang Maklumat beserta sitasi.">Salin Prompt</button>
+            </div>
+            <p class="prompt-text">Bandingkan hujah utama antara semua sumber yang dipilih. Susun dalam bentuk jadual yang menunjukkan Persamaan, Perbezaan, dan Jurang Maklumat beserta sitasi.</p>
+          </div>
+
+          <div class="prompt-card searchable">
+            <div class="prompt-card-header">
+              <span class="prompt-label">2. Ekstrak Tindakan &amp; Keputusan</span>
+              <button type="button" class="copy-btn" data-copy="Senaraikan semua item tindakan (action items), tarikh akhir, dan individu/pihak bertanggungjawab yang disebut dalam sumber ini dalam format senarai semak.">Salin Prompt</button>
+            </div>
+            <p class="prompt-text">Senaraikan semua item tindakan (action items), tarikh akhir, dan individu/pihak bertanggungjawab yang disebut dalam sumber ini dalam format senarai semak.</p>
+          </div>
+
+          <div class="prompt-card searchable">
+            <div class="prompt-card-header">
+              <span class="prompt-label">3. Jelaskan Konsep Sukar (ELI5)</span>
+              <button type="button" class="copy-btn" data-copy="Terangkan konsep paling kompleks daripada sumber ini menggunakan bahasa mudah, analogi kehidupan seharian, dan contoh praktikal supaya mudah difahami pemula.">Salin Prompt</button>
+            </div>
+            <p class="prompt-text">Terangkan konsep paling kompleks daripada sumber ini menggunakan bahasa mudah, analogi kehidupan seharian, dan contoh praktikal supaya mudah difahami pemula.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BAHAGIAN 3: STUDIO TOOLS ================= -->
+    <section class="section" id="studio">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="micro-label">BAHAGIAN 03 • STUDIO TOOLS (SEMUA ALAT PENJANAAN)</span>
+            <h2 class="section-title">Panduan Step-by-Step Semua Tools Dalam Studio</h2>
+            <p class="section-desc">
+              Klik mana-mana ikon alat di bawah untuk melihat panduan lengkap langkah demi langkah — merangkumi <strong>Audio (Voice), Video, Slide Decks, Mind Map, Reports/Dokumen, Flashcards &amp; Kuiz, serta Notes</strong>. Anda boleh tandakan kotak semak (<code>☑</code>) setiap langkah yang telah dicuba!
+            </p>
+          </div>
+        </div>
+
+        <!-- Moodboard App Tile Grid -->
+        <div class="tile-grid" id="studioTiles" role="tablist" aria-label="Pilih Studio Tool">
+          <button type="button" class="app-tile active" data-tool="audio">
+            <div class="tile-icon bg-blue">🎙️</div>
+            <h3>Audio Overview</h3>
+            <p>Voice &amp; Podcast AI + Mod Interaktif</p>
+          </button>
+
+          <button type="button" class="app-tile" data-tool="video">
+            <div class="tile-icon bg-red">🎥</div>
+            <h3>Video Overview</h3>
+            <p>Video penerangan bervisual &amp; narasi</p>
+          </button>
+
+          <button type="button" class="app-tile" data-tool="slides">
+            <div class="tile-icon bg-yellow">📊</div>
+            <h3>Slide Decks</h3>
+            <p>Persembahan slaid berstruktur</p>
+          </button>
+
+          <button type="button" class="app-tile" data-tool="mindmap">
+            <div class="tile-icon bg-green">🧠</div>
+            <h3>Mind Map</h3>
+            <p>Peta minda interaktif &amp; cabang topik</p>
+          </button>
+
+          <button type="button" class="app-tile" data-tool="reports">
+            <div class="tile-icon bg-blue">📑</div>
+            <h3>Reports &amp; Docs</h3>
+            <p>Briefing, Study Guide, FAQ, Timeline</p>
+          </button>
+
+          <button type="button" class="app-tile" data-tool="quiz">
+            <div class="tile-icon bg-red">⚡</div>
+            <h3>Flashcards &amp; Quiz</h3>
+            <p>Kad imbas &amp; ujian aktif</p>
+          </button>
+
+          <button type="button" class="app-tile" data-tool="notes">
+            <div class="tile-icon bg-charcoal">📝</div>
+            <h3>Notes &amp; Source</h3>
+            <p>Nota peribadi &amp; Convert to Source</p>
+          </button>
+        </div>
+
+        <!-- ===== TOOL 1: AUDIO OVERVIEW (VOICE) ===== -->
+        <div class="studio-detail-panel searchable" data-tool-panel="audio">
+          <div class="studio-detail-grid">
+            <div>
+              <div class="studio-badge-row">
+                <div class="circle-badge bg-blue">🎙️</div>
+                <div>
+                  <span class="micro-label" style="margin-bottom:2px;">STUDIO TOOL 01 • VOICE &amp; PODCAST</span>
+                  <h3 style="margin:0; font-size:1.35rem;">Audio Overview (Suara / Podcast AI)</h3>
+                </div>
+              </div>
+              <p style="color:var(--gray);">
+                Menukar dokumen, nota, atau video anda menjadi perbualan audio semula jadi antara dua hos AI (atau ringkasan pantas) yang membincangkan isi penting sumber anda. Menyokong pelbagai format dan <strong>Mod Interaktif (Voice Chat)</strong>.
+              </p>
+
+              <div class="studio-steps-box">
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="audio-1" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 1: Pilih Sumber Sasaran</h4>
+                    <p>Di panel kiri (Sources), tandakan kotak <code>☑</code> hanya pada dokumen yang ingin dibincangkan dalam audio.</p>
+                  </div>
+                </label>
+
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="audio-2" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 2: Buka Tetapan Customize Audio</h4>
+                    <p>Di panel kanan (Studio), klik ikon pensel / <strong>Customize</strong> pada kad <em>Audio Overview</em> (jangan terus tekan Generate jika mahu kawal bahasa &amp; fokus).</p>
+                  </div>
+                </label>
+
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="audio-3" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 3: Pilih Format, Bahasa &amp; Arahan Fokus</h4>
+                    <p>Pilih format: <strong>Deep Dive</strong> (perbualan mendalam 2 hos), <strong>Brief</strong> (ringkas), <strong>Critique</strong> (ulasan kritikal), atau <strong>Debate</strong> (perbahasan). Pilih bahasa (cth: Bahasa Melayu / English) dan tulis arahan seperti: <em>"Fokus kepada langkah pelaksanaan untuk pemula."</em></p>
+                  </div>
+                </label>
+
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="audio-4" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 4: Jana &amp; Guna Mod Interaktif (Voice Chat)</h4>
+                    <p>Klik <strong>Generate</strong> (ambil masa 1–3 minit). Setelah siap, tekan Play. Klik butang <strong>Interactive Mode (Join)</strong> semasa audio berjalan untuk bercakap menggunakan mikrofon dan bertanya soalan terus kepada hos AI!</p>
+                  </div>
+                </label>
+
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="audio-5" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 5: Muat Turun atau Kongsi</h4>
+                    <p>Klik menu tiga titik (<code>⋮</code>) pada pemain audio untuk <strong>Download</strong> (fail audio untuk didengar luar talian) atau <strong>Share</strong> pautan awam.</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <aside class="spec-sidebar">
+              <div>
+                <h4>4 Format Audio Tersedia</h4>
+                <ul class="spec-list">
+                  <li><strong>Deep Dive:</strong> Perbualan santai &amp; mendalam dua hos (10–20 minit).</li>
+                  <li><strong>Brief:</strong> Ringkasan padat untuk pemahaman pantas (1–3 minit).</li>
+                  <li><strong>Critique:</strong> Penilaian kekuatan &amp; kelemahan hujah sumber.</li>
+                  <li><strong>Debate:</strong> Dua hos membahaskan topik dari sudut pandang berbeza.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Kelebihan Terkini</h4>
+                <ul class="spec-list">
+                  <li>Boleh jana <strong>lebih daripada satu</strong> Audio Overview dalam satu notebook (cth: satu per bab).</li>
+                  <li>Boleh mainkan audio di latar belakang sambil melihat Mind Map atau membaca Nota.</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- ===== TOOL 2: VIDEO OVERVIEW ===== -->
+        <div class="studio-detail-panel searchable hidden" data-tool-panel="video">
+          <div class="studio-detail-grid">
+            <div>
+              <div class="studio-badge-row">
+                <div class="circle-badge bg-red">🎥</div>
+                <div>
+                  <span class="micro-label" style="margin-bottom:2px;">STUDIO TOOL 02 • VISUAL EXPLAINER</span>
+                  <h3 style="margin:0; font-size:1.35rem;">Video Overview (Video Penerangan Bervisual)</h3>
+                </div>
+              </div>
+              <p style="color:var(--gray);">
+                Mengubah dokumen teks, slaid, dan data yang berat menjadi video penerangan berstruktur lengkap dengan suara latar AI, visual slaid automatik, rajah, petikan terus, dan sorotan angka daripada sumber anda.
+              </p>
+
+              <div class="studio-steps-box">
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="video-1" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 1: Sediakan Sumber Kaya Fakta &amp; Visual</h4>
+                    <p>Tandakan sumber yang mengandungi data, jadual, atau imej yang jelas (PDF, Google Slides, atau artikel). Visual dalam sumber boleh ditarik masuk ke dalam video.</p>
+                  </div>
+                </label>
+
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="video-2" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 2: Klik Video Overview di Panel Studio</h4>
+                    <p>Di panel kanan Studio, cari jubin <strong>Video Overview</strong> dan klik ikon sesuaikan (<em>Customize</em>) untuk menetapkan hala tuju video.</p>
+                  </div>
+                </label>
+
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="video-3" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 3: Tetapkan Topik, Gaya &amp; Audiens</h4>
+                    <p>Nyatakan objektif pembelajaran atau audiens (cth: <em>"Terangkan proses ini kepada pelajar baharu dengan penekanan pada 3 carta utama"</em>) dan pilih bahasa narasi.</p>
+                  </div>
+                </label>
+
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="video-4" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 4: Jana, Tonton &amp; Eksport</h4>
+                    <p>Klik <strong>Generate</strong>. Setelah selesai, tonton pratonton video dalam pemain terbina dalam, semak ketepatan visual, dan muat turun atau kongsi untuk pembentangan/pembelajaran.</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <aside class="spec-sidebar">
+              <div>
+                <h4>Apa Yang Dijana Automatik?</h4>
+                <ul class="spec-list">
+                  <li>Skrip narasi suara yang jelas dan tersusun.</li>
+                  <li>Slaid visual, rajah konsep, dan sorotan petikan penting.</li>
+                  <li>Imej serta data graf yang dipetik terus daripada dokumen sumber anda.</li>
+                </ul>
+              </div>
+              <div class="tip-box tip-red" style="margin:0;">
+                <strong>Bila Guna Video vs Audio?</strong><br />Guna <strong>Video Overview</strong> apabila sumber ada proses langkah demi langkah, graf, atau konsep visual. Guna Audio untuk mendengar sambil memandu/berjalan.
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- ===== TOOL 3: SLIDE DECKS ===== -->
+        <div class="studio-detail-panel searchable hidden" data-tool-panel="slides">
+          <div class="studio-detail-grid">
+            <div>
+              <div class="studio-badge-row">
+                <div class="circle-badge bg-yellow" style="color:var(--charcoal);">📊</div>
+                <div>
+                  <span class="micro-label" style="margin-bottom:2px;">STUDIO TOOL 03 • PEMBENTANGAN</span>
+                  <h3 style="margin:0; font-size:1.35rem;">Slide Decks (Dek Slaid Persembahan)</h3>
+                </div>
+              </div>
+              <p style="color:var(--gray);">
+                Menukar nota panjang, kertas kajian, atau laporan mesyuarat menjadi dek slaid persembahan yang kemas dengan tajuk, poin ringkas (*bullet points*), dan susunan naratif yang logik.
+              </p>
+
+              <div class="studio-steps-box">
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="slides-1" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 1: Tapis Sumber Untuk Pembentangan</h4>
+                    <p>Tandakan hanya dokumen yang relevan dengan topik pembentangan anda di panel Sources supaya slaid tidak bercampur dengan topik lain.</p>
+                  </div>
+                </label>
+
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="slides-2" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 2: Pilih Alat Slide Decks di Studio</h4>
+                    <p>Klik jubin <strong>Slide Decks</strong> di panel Studio. Anda boleh memilih untuk menjana terus atau menyesuaikan arahan pembentangan.</p>
+                  </div>
+                </label>
+
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="slides-3" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 3: Nyatakan Struktur &amp; Bilangan Slaid</h4>
+                    <p>Dalam ruangan arahan, nyatakan format yang diingini (cth: <em>"Buat 10 slaid pembentangan eksekutif: Masalah, Analisis Data, Cadangan &amp; Bajet"</em>).</p>
+                  </div>
+                </label>
+
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="slides-4" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 4: Semak, Sunting &amp; Eksport</h4>
+                    <p>Semak setiap slaid yang dijana. Anda boleh menyalin atau mengeksport struktur slaid tersebut ke <strong>Google Slides</strong> atau PDF untuk sentuhan reka bentuk akhir.</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <aside class="spec-sidebar">
+              <div>
+                <h4>Tip Slaid Berkualiti Tinggi</h4>
+                <ul class="spec-list">
+                  <li>Minta AI sertakan <strong>Speaker Notes</strong> (nota pembentang) bagi setiap slaid.</li>
+                  <li>Jika data ada nombor/statistik, minta jadual ringkas dimasukkan pada slaid berkaitan.</li>
+                  <li>Pastikan setiap slaid mengandungi 1 idea utama sahaja agar tidak sesak.</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- ===== TOOL 4: MIND MAP ===== -->
+        <div class="studio-detail-panel searchable hidden" data-tool-panel="mindmap">
+          <div class="studio-detail-grid">
+            <div>
+              <div class="studio-badge-row">
+                <div class="circle-badge bg-green">🧠</div>
+                <div>
+                  <span class="micro-label" style="margin-bottom:2px;">STUDIO TOOL 04 • PEMETAAN KONSEP</span>
+                  <h3 style="margin:0; font-size:1.35rem;">Mind Map (Peta Minda Interaktif)</h3>
+                </div>
+              </div>
+              <p style="color:var(--gray);">
+                Memvisualisasikan tema utama, subtopik, dan hubungan antara konsep daripada semua sumber anda dalam bentuk rajah pokok interaktif yang boleh diklik.
+              </p>
+
+              <div class="studio-steps-box">
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="mindmap-1" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 1: Aktifkan Sumber Yang Ingin Dipetakan</h4>
+                    <p>Pilih 1 hingga 50 sumber di panel kiri. Peta minda amat berguna apabila anda menggabungkan banyak dokumen sekaligus.</p>
+                  </div>
+                </label>
+
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="mindmap-2" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 2: Klik Mind Map di Panel Studio</h4>
+                    <p>Klik butang <strong>Mind Map</strong> di bahagian Studio. Dalam beberapa saat, rajah hierarki automatik akan muncul.</p>
+                  </div>
+                </label>
+
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="mindmap-3" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 3: Kembangkan Nod &amp; Tanya Terus ke Chat</h4>
+                    <p>Klik ikon anak panah/nod pada mana-mana cabang untuk membuka subtopik. Jika anda <strong>klik pada nama konsep</strong>, NotebookLM akan terus menghantar soalan berkaitan konsep itu ke panel Chat lengkap dengan sitasi!</p>
+                  </div>
+                </label>
+
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="mindmap-4" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 4: Muat Turun Sebagai Imej</h4>
+                    <p>Klik ikon <strong>Download</strong> di sudut peta minda untuk menyimpannya sebagai fail gambar bagi tujuan ulang kaji atau dimasukkan ke dalam laporan.</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <aside class="spec-sidebar">
+              <div>
+                <h4>Kegunaan Terbaik Mind Map</h4>
+                <ul class="spec-list">
+                  <li>Melihat gambaran besar (<em>big picture</em>) sesuatu subjek baharu dalam 30 saat.</li>
+                  <li>Mengesan topik mana yang mempunyai maklumat paling banyak vs paling sedikit.</li>
+                  <li>Navigasi pantas ke bahagian spesifik tanpa perlu membaca ratusan halaman.</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- ===== TOOL 5: REPORTS & DOKUMEN ===== -->
+        <div class="studio-detail-panel searchable hidden" data-tool-panel="reports">
+          <div class="studio-detail-grid">
+            <div>
+              <div class="studio-badge-row">
+                <div class="circle-badge bg-blue">📑</div>
+                <div>
+                  <span class="micro-label" style="margin-bottom:2px;">STUDIO TOOL 05 • DOKUMEN BERTULIS</span>
+                  <h3 style="margin:0; font-size:1.35rem;">Reports &amp; Dokumen (5 Format Automatik)</h3>
+                </div>
+              </div>
+              <p style="color:var(--gray);">
+                Jubin <strong>Reports</strong> menggabungkan alat penghasilan dokumen berstruktur untuk kerja profesional, penyelidikan, dan pembelajaran pantas.
+              </p>
+
+              <div class="studio-steps-box">
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="reports-1" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 1: Pilih Jenis Laporan di Jubin Reports</h4>
+                    <p>Klik <strong>Reports</strong> di panel Studio, kemudian pilih salah satu templat: <strong>Briefing Doc</strong>, <strong>Study Guide</strong>, <strong>FAQ</strong>, <strong>Timeline</strong>, atau <strong>Create Your Own (Custom)</strong>.</p>
+                  </div>
+                </label>
+
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="reports-2" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 2: Fahami Fungsi Setiap Format Dokumen</h4>
+                    <p>
+                      • <strong>Briefing Doc:</strong> Ringkasan eksekutif, tema utama &amp; petikan penting.<br />
+                      • <strong>Study Guide:</strong> Soalan ulang kaji, soalan esei, dan glosari istilah.<br />
+                      • <strong>FAQ:</strong> Soal jawab pantas untuk isu lazim.<br />
+                      • <strong>Timeline:</strong> Susunan kronologi tarikh, peristiwa &amp; tokoh utama.
+                    </p>
+                  </div>
+                </label>
+
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="reports-3" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 3: Guna Custom Report Untuk Format Khas</h4>
+                    <p>Pilih <em>Create Your Own</em> untuk menulis arahan tersuai — contohnya menjana <em>Kertas Cadangan Projek</em>, <em>Minit Mesyuarat Rasmi</em>, atau <em>Artikel Blog</em> berpandukan sumber.</p>
+                  </div>
+                </label>
+
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="reports-4" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 4: Salin ke Google Docs atau Simpan</h4>
+                    <p>Setelah dokumen dijana, klik butang <strong>Copy</strong> atau eksport ke <strong>Google Docs</strong> untuk penyuntingan lanjut dan perkongsian rasmi.</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <aside class="spec-sidebar">
+              <div>
+                <h4>Boleh Jana Banyak Kali</h4>
+                <ul class="spec-list">
+                  <li>Anda boleh menjana banyak laporan berbeza dalam satu notebook (cth: 1 Briefing Doc + 3 Study Guide mengikut bab).</li>
+                  <li>Setiap dokumen yang dijana akan kekal tersimpan dalam senarai Studio anda.</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- ===== TOOL 6: FLASHCARDS & QUIZ ===== -->
+        <div class="studio-detail-panel searchable hidden" data-tool-panel="quiz">
+          <div class="studio-detail-grid">
+            <div>
+              <div class="studio-badge-row">
+                <div class="circle-badge bg-red">⚡</div>
+                <div>
+                  <span class="micro-label" style="margin-bottom:2px;">STUDIO TOOL 06 • ULANG KAJI AKTIF</span>
+                  <h3 style="margin:0; font-size:1.35rem;">Flashcards &amp; Quizzes (Kad Imbas &amp; Kuiz)</h3>
+                </div>
+              </div>
+              <p style="color:var(--gray);">
+                Direka khusus untuk teknik <em>Active Recall</em> — menguji kefahaman anda terhadap bahan bacaan melalui kad imbas soal-jawab dan kuiz interaktif automatik.
+              </p>
+
+              <div class="studio-steps-box">
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="quiz-1" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 1: Pilih Bab atau Nota Kuliah</h4>
+                    <p>Tandakan sumber nota kuliah atau buku teks yang ingin diuji di panel Sources.</p>
+                  </div>
+                </label>
+
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="quiz-2" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 2: Jana Flashcards atau Quiz di Studio</h4>
+                    <p>Klik alat <strong>Flashcards</strong> (untuk hafalan definisi &amp; konsep) atau <strong>Quiz</strong> (untuk soalan aneka pilihan/kefahaman) di panel Studio.</p>
+                  </div>
+                </label>
+
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="quiz-3" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 3: Jawab &amp; Semak Penjelasan Bersitasi</h4>
+                    <p>Jawab setiap soalan. Jika jawapan anda salah, sistem akan memaparkan jawapan tepat beserta penjelasan yang dipautkan terus kepada petikan sumber asal.</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <aside class="spec-sidebar">
+              <div>
+                <h4>Tip Pelajar &amp; Peperiksaan</h4>
+                <ul class="spec-list">
+                  <li>Sesuaikan tahap kesukaran (<em>Easy / Medium / Hard</em>) jika diminta dalam tetapan.</li>
+                  <li>Gabungkan soalan peperiksaan lepas (<em>Past Year Papers</em>) sebagai Source bersama buku teks supaya kuiz yang dijana menepati format peperiksaan sebenar!</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- ===== TOOL 7: NOTES & CONVERT TO SOURCE ===== -->
+        <div class="studio-detail-panel searchable hidden" data-tool-panel="notes">
+          <div class="studio-detail-grid">
+            <div>
+              <div class="studio-badge-row">
+                <div class="circle-badge bg-charcoal">📝</div>
+                <div>
+                  <span class="micro-label" style="margin-bottom:2px;">STUDIO TOOL 07 • PENYUNTINGAN &amp; KITARAN ILMU</span>
+                  <h3 style="margin:0; font-size:1.35rem;">Notes &amp; Fungsi "Convert to Source"</h3>
+                </div>
+              </div>
+              <p style="color:var(--gray);">
+                Ruang menulis nota peribadi dan menyimpan jawapan Chat. Fungsi paling berkuasa di sini ialah menukar nota anda sendiri menjadi <strong>Source baharu</strong>!
+              </p>
+
+              <div class="studio-steps-box">
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="notes-1" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 1: Cipta atau Simpan Nota</h4>
+                    <p>Klik <strong>+ Add note</strong> di panel Studio untuk menulis idea anda sendiri, atau klik <strong>Save to note</strong> pada mana-mana jawapan di panel Chat.</p>
+                  </div>
+                </label>
+
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="notes-2" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 2: Sunting &amp; Gabungkan Nota</h4>
+                    <p>Klik nota untuk menyunting teks, menambah tajuk, atau menyusun poin-poin penting hasil kajian anda.</p>
+                  </div>
+                </label>
+
+                <label class="detailed-step">
+                  <input type="checkbox" class="step-check" data-step-id="notes-3" />
+                  <div class="detailed-step-content">
+                    <h4>Langkah 3: Convert to Source (Tukar Jadi Sumber)</h4>
+                    <p>Klik menu pada nota anda dan pilih <strong>Convert to source</strong>. Nota itu kini berpindah ke panel kiri (Sources) dan boleh dijadikan bahan utama untuk menjana Podcast Audio, Video, atau Slaid khas daripada rumusan anda sendiri!</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <aside class="spec-sidebar">
+              <div>
+                <h4>Kenapa Convert to Source Sangat Hebat?</h4>
+                <ul class="spec-list">
+                  <li>Anda boleh menapis maklumat sampah daripada 20 dokumen menjadi 1 Nota Bersih.</li>
+                  <li>Tukar Nota Bersih itu menjadi Source, nyahpilih 20 dokumen lama, dan jana <strong>Slide Deck</strong> atau <strong>Audio Overview</strong> hanya daripada Nota Bersih tersebut!</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= BAHAGIAN 4: ALIRAN KERJA LENGKAP ================= -->
+    <section class="section" id="workflow">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="micro-label">BAHAGIAN 04 • CONTOH ALIRAN KERJA NYATA</span>
+            <h2 class="section-title">3 Aliran Kerja End-to-End (Dari Kosong Hingga Siap)</h2>
+            <p class="section-desc">
+              Gabungkan Sources, Chat, dan Studio Tools dalam satu aliran kerja sistematik mengikut keperluan anda.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <article class="note-card searchable">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <div class="circle-badge bg-blue">🎓</div>
+                <div>
+                  <h3>Pelajar &amp; Penyelidik</h3>
+                  <span class="format-tag">Kuasai Subjek Sukar Dalam 30 Minit</span>
+                </div>
+              </div>
+            </div>
+            <ol class="step-list">
+              <li class="step-item"><span class="step-num">1</span><span>Muat naik <strong>PDF buku teks</strong>, <strong>slaid kuliah</strong>, dan <strong>URL YouTube</strong> pensyarah.</span></li>
+              <li class="step-item"><span class="step-num">2</span><span>Jana <strong>Mind Map</strong> untuk fahami struktur bab secara visual.</span></li>
+              <li class="step-item"><span class="step-num">3</span><span>Jana <strong>Study Guide</strong> &amp; <strong>Flashcards</strong> untuk ulang kaji aktif.</span></li>
+              <li class="step-item"><span class="step-num">4</span><span>Jana <strong>Audio Overview</strong> dan dengar semasa dalam perjalanan ke kelas.</span></li>
+            </ol>
+          </article>
+
+          <article class="note-card searchable">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <div class="circle-badge bg-yellow" style="color:var(--charcoal);">💼</div>
+                <div>
+                  <h3>Profesional &amp; Pembentang</h3>
+                  <span class="format-tag">Laporan &amp; Slaid Mesyuarat Pantas</span>
+                </div>
+              </div>
+            </div>
+            <ol class="step-list">
+              <li class="step-item"><span class="step-num">1</span><span>Import <strong>Google Docs</strong> cadangan projek, <strong>Google Sheets</strong> bajet, &amp; rakaman <strong>MP3</strong> mesyuarat.</span></li>
+              <li class="step-item"><span class="step-num">2</span><span>Guna Chat untuk ekstrak risiko &amp; item tindakan &rarr; <strong>Save to note</strong>.</span></li>
+              <li class="step-item"><span class="step-num">3</span><span>Jana <strong>Briefing Doc</strong> untuk edaran pihak pengurusan.</span></li>
+              <li class="step-item"><span class="step-num">4</span><span>Jana <strong>Slide Decks</strong> &amp; eksport ke Google Slides untuk pembentangan.</span></li>
+            </ol>
+          </article>
+
+          <article class="note-card searchable">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <div class="circle-badge bg-green">🎬</div>
+                <div>
+                  <h3>Pencipta Kandungan &amp; Pendidik</h3>
+                  <span class="format-tag">Kajian ke Video, Audio &amp; Artikel</span>
+                </div>
+              </div>
+            </div>
+            <ol class="step-list">
+              <li class="step-item"><span class="step-num">1</span><span>Guna <strong>Discover Sources</strong> untuk kumpul 10 artikel web berkualiti tinggi.</span></li>
+              <li class="step-item"><span class="step-num">2</span><span>Tulis skrip ringkas dalam <strong>Notes</strong> &rarr; klik <strong>Convert to source</strong>.</span></li>
+              <li class="step-item"><span class="step-num">3</span><span>Jana <strong>Video Overview</strong> untuk bahan pengajaran visual atau media sosial.</span></li>
+              <li class="step-item"><span class="step-num">4</span><span>Jana <strong>FAQ</strong> untuk ruangan deskripsi atau laman web anda.</span></li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRINSIP REKA BENTUK (MOODBOARD FOOTER) ================= -->
+    <section class="section">
+      <div class="container">
+        <span class="micro-label">PRINSIP PENGGUNAAN &amp; REKA BENTUK</span>
+        <h2 class="section-title" style="margin-bottom:24px;">5 Prinsip Utama Gemini Workbook</h2>
+        <div class="principles-grid">
+          <div class="principle-item">
+            <div class="circle-badge bg-blue">✦</div>
+            <h4>Simple</h4>
+            <p>Tiada langkah rumit — muat naik sumber dan terus jana.</p>
+          </div>
+          <div class="principle-item">
+            <div class="circle-badge bg-red">☺</div>
+            <h4>Human</h4>
+            <p>Audio &amp; Chat direka mesra manusia dan mudah difahami.</p>
+          </div>
+          <div class="principle-item">
+            <div class="circle-badge bg-yellow" style="color:var(--charcoal);">💡</div>
+            <h4>Useful</h4>
+            <p>Setiap jawapan berpaksikan fakta sumber dengan sitasi tepat.</p>
+          </div>
+          <div class="principle-item">
+            <div class="circle-badge bg-green">📈</div>
+            <h4>Scalable</h4>
+            <p>Daripada 1 nota ringkas hingga 300+ dokumen penyelidikan.</p>
+          </div>
+          <div class="principle-item">
+            <div class="circle-badge bg-blue">⚙️</div>
+            <h4>Consistent</h4>
+            <p>Antara muka seragam untuk Sources, Chat, dan Studio Tools.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empty search state -->
+    <div class="container" style="padding-bottom:40px;">
+      <div id="searchEmpty" class="search-empty hidden">
+        Tiada nota ditemui untuk carian anda. Cuba kata kunci lain seperti <strong>audio</strong>, <strong>video</strong>, <strong>slide</strong>, <strong>pdf</strong>, atau <strong>mind map</strong>.
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="google-bar" style="margin: 0 auto 14px;" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <p style="margin:0;">
+        <strong>Platform Nota Gemini Workbook (Google NotebookLM)</strong> • Dibina dengan konsep reka bentuk Google Brand Identity Moodboard.
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
